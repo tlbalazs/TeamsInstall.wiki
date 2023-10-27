@@ -18,7 +18,7 @@ if (![System.Diagnostics.EventLog]::SourceExists($logSource))
 }
 ```
 # Installation
-If the -Install switch is used, the script checks if the Microsoft Teams application is already installed. If it is not installed, the script executes the Teams installer located at "\PATH\TO\SHARED\FOLDER\Teams\teamsbootstrapper.exe -p". It then logs the installation event in the Application Event Log.
+If the -Install switch is used, the script checks if the Microsoft Teams application is already installed. If it is not installed, the script executes the Teams installer located at "\PATH\TO\SHARED\FOLDER\Teams\teamsbootstrapper.exe". It then logs the installation event in the Application Event Log.
 
 ```PowerShell
 If ($Install)
