@@ -1,5 +1,6 @@
 # Description
 This script is designed to automate the installation and uninstallation of the Microsoft Teams (MSTeams) client. It accepts two switch parameters, "-install" and "-uninstall," and logs the installation and uninstallation events to the Windows Application Event Log. The script also checks the existence of the MSTeams application before attempting to install it.
+This script is usable with Group Policy Startup script. 
 
 # Parameters
 **-Install:** A switch parameter used to initiate the installation of the Microsoft Teams client. If specified, the script will attempt to install Teams.
