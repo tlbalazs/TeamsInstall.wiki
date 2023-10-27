@@ -8,7 +8,8 @@ This script is designed to automate the installation and uninstallation of the M
 # Logging Initialization
 The script initializes logging by creating a custom event log source named "Teams Deployment" under the Application log. It checks if the source already exists and creates it if necessary.
 
-```PowerShell # LOGGING INITIALIZATION
+```PowerShell
+# LOGGING INITIALIZATION
 $logSource = "Teams Deployment"
 if (![System.Diagnostics.EventLog]::SourceExists($logSource))
 {
@@ -18,6 +19,7 @@ if (![System.Diagnostics.EventLog]::SourceExists($logSource))
 # Installation
 If the -Install switch is used, the script checks if the Microsoft Teams application is already installed. If it is not installed, the script executes the Teams installer located at "\PATH\TO\SHARED\FOLDER\Teams\teamsbootstrapper.exe -p". It then logs the installation event in the Application Event Log.
 
+```PowerShell
 If ($Install)
 {
     try
@@ -37,10 +39,12 @@ If ($Install)
         Write-Eventlog -LogName Application -Source $logSource -EntryType Information -EventId 102 -Message "An error occurred while installing Teams client."
     }
 }
+```
 
 # Uninstallation
 If the -Uninstall switch is used, the script checks for the existence of the Microsoft Teams application and, if found, uninstalls it using the Remove-AppxPackage cmdlet. It then logs the uninstallation event in the Application Event Log.
 
+```PowerShell
 If ($Uninstall)
 {
     try
@@ -53,12 +57,15 @@ If ($Uninstall)
         Write-Eventlog -LogName Application -Source $logSource -EntryType Information -EventId 103 -Message "An error occurred while uninstalling Teams client."
     }
 }
+```
 
 Usage
 To install Microsoft Teams, run the script with the -Install switch.
+```PowerShell
 .\Script.ps1 -Install
-
+```
 To uninstall Microsoft Teams, run the script with the -Uninstall switch.
+```PowerShell
 .\Script.ps1 -Uninstall
-
+```
 The script will log the events in the Windows Application Event Log for reference and troubleshooting.
